@@ -1,0 +1,1168 @@
+{
+  "a4176e09-c176-40cb-a431-a75aa3818292": {
+    "submission": {
+      "application_id": "a4176e09-c176-40cb-a431-a75aa3818292",
+      "submission_type": "new_vendor",
+      "existing_vendor_id": null,
+      "vendor_name": "Sharma Traders",
+      "contact_email": "vendor@example.com",
+      "submitted_at": "2026-12-30T18:18:30.448909Z"
+    },
+    "documents": [
+      {
+        "document_id": "bf616522-1b37-4b39-859e-8dfe8d8021a5",
+        "application_id": "a4176e09-c176-40cb-a431-a75aa3818292",
+        "filename": "pan.pdf",
+        "sha256": "6742eb27446c19c9aaa63304cfa3b02a667bf14213cad3249b69a9aec2dc04b3",
+        "document_type": "pan",
+        "content_type": "application/pdf"
+      },
+      {
+        "document_id": "4ddb0ebd-32a0-4f79-a50f-33bf17811060",
+        "application_id": "a4176e09-c176-40cb-a431-a75aa3818292",
+        "filename": "gst.pdf",
+        "sha256": "d861ec7a50e6e8d5faae5fa26e5772b6dc1cd07b0751f5672be55ed720de70e7",
+        "document_type": "gst",
+        "content_type": "application/pdf"
+      },
+      {
+        "document_id": "292e2239-b787-42e5-b404-826fd25153b7",
+        "application_id": "a4176e09-c176-40cb-a431-a75aa3818292",
+        "filename": "bank_scan.png",
+        "sha256": "9912457a5a6b8f6a520d9d4679c589e5ece1c00ad43818a6c38a682fdc4b541e",
+        "document_type": "bank",
+        "content_type": "image/png"
+      }
+    ],
+    "events": [
+      {
+        "application_id": "a4176e09-c176-40cb-a431-a75aa3818292",
+        "stage": "received",
+        "status": "completed",
+        "detail": "3 file(s) received",
+        "timestamp": "2026-12-30T18:18:30.455382Z"
+      },
+      {
+        "application_id": "a4176e09-c176-40cb-a431-a75aa3818292",
+        "stage": "received",
+        "status": "completed",
+        "detail": "Application received by VendorIQ. Document processing is starting.",
+        "timestamp": "2026-12-30T18:18:32.782793Z"
+      },
+      {
+        "application_id": "a4176e09-c176-40cb-a431-a75aa3818292",
+        "stage": "documents_extracted",
+        "status": "completed",
+        "detail": "Document extraction completed. Extracted fields are ready for identity resolution.",
+        "timestamp": "2026-12-30T18:18:44.066596Z"
+      },
+      {
+        "application_id": "a4176e09-c176-40cb-a431-a75aa3818292",
+        "stage": "cross_validation",
+        "status": "completed",
+        "detail": "Identity resolution and cross-document validation completed. Validation checks are ready for decision evaluation.",
+        "timestamp": "2026-12-30T18:18:44.474204Z"
+      },
+      {
+        "application_id": "a4176e09-c176-40cb-a431-a75aa3818292",
+        "stage": "decision",
+        "status": "completed",
+        "detail": "Onboarding decision completed. Final status and payment control have been determined.",
+        "timestamp": "2026-12-30T18:18:44.880209Z"
+      }
+    ],
+    "decision": {
+      "vendor_id": "a4176e09-c176-40cb-a431-a75aa3818292",
+      "company_name": "Sharma Traders",
+      "onboarding_status": "APPROVED",
+      "payment_control": "NORMAL",
+      "identity_status": "CONSISTENT",
+      "decision_reasons": [
+        "All required documents are present and cross-document consistency checks passed."
+      ],
+      "resolved_identity": {
+        "proprietor_name": "Ramesh Sharma",
+        "legal_name": "Ramesh Sharma",
+        "trade_name": "Sharma Traders",
+        "pan_number": "ABCPS1234K",
+        "gstin": "29ABCPS1234K1ZI",
+        "bank_account_holder": "Sharma Traders",
+        "bank_account_number": "000111222333",
+        "ifsc_code": "TEST0001234"
+      },
+      "checks": [
+        {
+          "check": "Required documents present",
+          "result": "PASS",
+          "details": "All required documents are present."
+        },
+        {
+          "check": "PAN format",
+          "result": "PASS",
+          "details": "PAN format is valid."
+        },
+        {
+          "check": "GSTIN format",
+          "result": "PASS",
+          "details": "GSTIN format is valid."
+        },
+        {
+          "check": "PAN matches GSTIN",
+          "result": "PASS",
+          "details": "PAN embedded in GSTIN matches the submitted PAN."
+        },
+        {
+          "check": "PAN holder matches GST legal name",
+          "result": "PASS",
+          "details": "The PAN holder and GST legal name match."
+        },
+        {
+          "check": "Bank holder matches registered business identity",
+          "result": "PASS",
+          "details": "Bank account holder matches the GST legal or trade name."
+        },
+        {
+          "check": "IFSC format",
+          "result": "PASS",
+          "details": "IFSC format is valid."
+        },
+        {
+          "check": "Bank account number format",
+          "result": "PASS",
+          "details": "Account number has a valid basic numeric format."
+        }
+      ]
+    },
+    "processing_status": "COMPLETED"
+  },
+  "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6": {
+    "submission": {
+      "application_id": "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6",
+      "submission_type": "new_vendor",
+      "existing_vendor_id": null,
+      "vendor_name": "Sharma Traders",
+      "contact_email": "vendor@example.com",
+      "submitted_at": "2026-12-30T18:45:53.485046Z"
+    },
+    "documents": [
+      {
+        "document_id": "1054d867-3b4b-4e53-9576-7d7377688b4a",
+        "application_id": "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6",
+        "filename": "pan.pdf",
+        "sha256": "6742eb27446c19c9aaa63304cfa3b02a667bf14213cad3249b69a9aec2dc04b3",
+        "document_type": "pan",
+        "content_type": "application/pdf"
+      },
+      {
+        "document_id": "1c41b745-677c-4a95-bc6a-a80da8838a92",
+        "application_id": "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6",
+        "filename": "gst.pdf",
+        "sha256": "d861ec7a50e6e8d5faae5fa26e5772b6dc1cd07b0751f5672be55ed720de70e7",
+        "document_type": "gst",
+        "content_type": "application/pdf"
+      },
+      {
+        "document_id": "7747daac-a1ce-46fd-b947-05129e155592",
+        "application_id": "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6",
+        "filename": "bank_mismatch.pdf",
+        "sha256": "0852b4e6dabc5ac8a7e350f0b964c73b65b55809938b86a858f7e3fcb968e778",
+        "document_type": "bank",
+        "content_type": "application/pdf"
+      }
+    ],
+    "events": [
+      {
+        "application_id": "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6",
+        "stage": "received",
+        "status": "completed",
+        "detail": "3 file(s) received",
+        "timestamp": "2026-12-30T18:45:53.493925Z"
+      },
+      {
+        "application_id": "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6",
+        "stage": "received",
+        "status": "completed",
+        "detail": "Application received by VendorIQ. Document processing is starting.",
+        "timestamp": "2026-12-30T18:45:54.840762Z"
+      },
+      {
+        "application_id": "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6",
+        "stage": "documents_extracted",
+        "status": "completed",
+        "detail": "Document extraction completed. Extracted fields are ready for identity resolution.",
+        "timestamp": "2026-12-30T18:45:57.167453Z"
+      },
+      {
+        "application_id": "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6",
+        "stage": "cross_validation",
+        "status": "completed",
+        "detail": "Identity resolution and cross-document validation completed. Validation checks are ready for decision evaluation.",
+        "timestamp": "2026-12-30T18:45:57.620556Z"
+      },
+      {
+        "application_id": "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6",
+        "stage": "decision",
+        "status": "completed",
+        "detail": "Onboarding decision completed. Final status and payment control have been determined.",
+        "timestamp": "2026-12-30T18:45:58.025023Z"
+      },
+      {
+        "application_id": "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6",
+        "stage": "decision",
+        "status": "completed",
+        "detail": "Review: request_more_info. Please provide supporting evidence explaining the difference between the bank account holder name and the registered business identity.",
+        "timestamp": "2026-12-30T18:50:56.813697Z"
+      },
+      {
+        "application_id": "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6",
+        "stage": "decision",
+        "status": "completed",
+        "detail": "Review: request_more_info. Please provide supporting evidence explaining the difference between the bank account holder name and the registered business identity.",
+        "timestamp": "2026-12-30T19:08:45.144870Z"
+      },
+      {
+        "application_id": "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6",
+        "stage": "decision",
+        "status": "completed",
+        "detail": "Review: request_more_info. Please provide supporting evidence explaining the difference between the bank account holder name and the registered business identity.",
+        "timestamp": "2026-12-30T19:08:52.419698Z"
+      },
+      {
+        "application_id": "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6",
+        "stage": "decision",
+        "status": "completed",
+        "detail": "Review: approve. Please provide supporting evidence explaining the difference between the bank account holder name and the registered business identity.",
+        "timestamp": "2026-12-30T19:14:17.496959Z"
+      },
+      {
+        "application_id": "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6",
+        "stage": "decision",
+        "status": "completed",
+        "detail": "Payment hold released by nkn via callback_known_contact (kjnkjkm): kbknmb bkkkjnjnkmkl",
+        "timestamp": "2026-12-30T19:16:07.075803Z"
+      }
+    ],
+    "decision": {
+      "vendor_id": "25a9fe1d-0968-4fd9-8a6e-cfb6524dccc6",
+      "company_name": "Sharma Traders",
+      "onboarding_status": "APPROVED",
+      "payment_control": "NORMAL",
+      "identity_status": "CONFLICTING",
+      "decision_reasons": [
+        "Conflicting identity information detected. Manual verification is required.",
+        "Bank account holder matches neither the GST trade name nor the GST legal name."
+      ],
+      "resolved_identity": {
+        "proprietor_name": "Ramesh Sharma",
+        "legal_name": "Ramesh Sharma",
+        "trade_name": "Sharma Traders",
+        "pan_number": "ABCPS1234K",
+        "gstin": "29ABCPS1234K1ZI",
+        "bank_account_holder": "Gupta Enterprises",
+        "bank_account_number": "000111222333",
+        "ifsc_code": "TEST0001234"
+      },
+      "checks": [
+        {
+          "check": "Required documents present",
+          "result": "PASS",
+          "details": "All required documents are present."
+        },
+        {
+          "check": "PAN format",
+          "result": "PASS",
+          "details": "PAN format is valid."
+        },
+        {
+          "check": "GSTIN format",
+          "result": "PASS",
+          "details": "GSTIN format is valid."
+        },
+        {
+          "check": "PAN matches GSTIN",
+          "result": "PASS",
+          "details": "PAN embedded in GSTIN matches the submitted PAN."
+        },
+        {
+          "check": "PAN holder matches GST legal name",
+          "result": "PASS",
+          "details": "The PAN holder and GST legal name match."
+        },
+        {
+          "check": "Bank holder matches registered business identity",
+          "result": "FAIL",
+          "details": "Bank account holder matches neither the GST trade name nor the GST legal name."
+        },
+        {
+          "check": "IFSC format",
+          "result": "PASS",
+          "details": "IFSC format is valid."
+        },
+        {
+          "check": "Bank account number format",
+          "result": "PASS",
+          "details": "Account number has a valid basic numeric format."
+        }
+      ],
+      "review_status": "APPROVED_BY_REVIEWER"
+    },
+    "processing_status": "COMPLETED",
+    "review_history": [
+      {
+        "action": "request_more_info",
+        "comments": "Please provide supporting evidence explaining the difference between the bank account holder name and the registered business identity.",
+        "reviewed_at": "2026-12-30T18:50:56.813545+00:00"
+      },
+      {
+        "action": "request_more_info",
+        "comments": "Please provide supporting evidence explaining the difference between the bank account holder name and the registered business identity.",
+        "reviewed_at": "2026-12-30T19:08:45.144601+00:00"
+      },
+      {
+        "action": "request_more_info",
+        "comments": "Please provide supporting evidence explaining the difference between the bank account holder name and the registered business identity.",
+        "reviewed_at": "2026-12-30T19:08:52.419664+00:00"
+      },
+      {
+        "action": "approve",
+        "comments": "Please provide supporting evidence explaining the difference between the bank account holder name and the registered business identity.",
+        "reviewed_at": "2026-12-30T19:14:17.496813+00:00"
+      }
+    ],
+    "hold_releases": [
+      {
+        "released_by": "nkn",
+        "reason": "kbknmb bkkkjnjnkmkl",
+        "verification_method": "callback_known_contact",
+        "evidence_reference": "kjnkjkm",
+        "released_at": "2026-12-30T19:16:07.075135+00:00"
+      }
+    ]
+  },
+  "d186703b-636e-4d01-9a85-95892f28c370": {
+    "submission": {
+      "application_id": "d186703b-636e-4d01-9a85-95892f28c370",
+      "submission_type": "new_vendor",
+      "existing_vendor_id": null,
+      "vendor_name": "Sharma Traders",
+      "contact_email": "test@sharmatraders.com",
+      "submitted_at": "2026-12-30T19:19:37.121553Z"
+    },
+    "documents": [
+      {
+        "document_id": "c8d29bbb-ccde-48bf-9af2-026f2d2d3092",
+        "application_id": "d186703b-636e-4d01-9a85-95892f28c370",
+        "filename": "gst.pdf",
+        "sha256": "d861ec7a50e6e8d5faae5fa26e5772b6dc1cd07b0751f5672be55ed720de70e7",
+        "document_type": "gst",
+        "content_type": "application/pdf"
+      },
+      {
+        "document_id": "ee8306b0-2c40-4cf3-b83c-589172228853",
+        "application_id": "d186703b-636e-4d01-9a85-95892f28c370",
+        "filename": "bank_scan.png",
+        "sha256": "9912457a5a6b8f6a520d9d4679c589e5ece1c00ad43818a6c38a682fdc4b541e",
+        "document_type": "bank",
+        "content_type": "image/png"
+      }
+    ],
+    "events": [
+      {
+        "application_id": "d186703b-636e-4d01-9a85-95892f28c370",
+        "stage": "received",
+        "status": "completed",
+        "detail": "2 file(s) received",
+        "timestamp": "2026-12-30T19:19:37.129051Z"
+      },
+      {
+        "application_id": "d186703b-636e-4d01-9a85-95892f28c370",
+        "stage": "received",
+        "status": "completed",
+        "detail": "Application received by VendorIQ. Document processing is starting.",
+        "timestamp": "2026-12-30T19:19:38.499781Z"
+      },
+      {
+        "application_id": "d186703b-636e-4d01-9a85-95892f28c370",
+        "stage": "documents_extracted",
+        "status": "completed",
+        "detail": "Document extraction completed. Extracted fields are ready for identity resolution.",
+        "timestamp": "2026-12-30T19:19:44.618096Z"
+      },
+      {
+        "application_id": "d186703b-636e-4d01-9a85-95892f28c370",
+        "stage": "cross_validation",
+        "status": "completed",
+        "detail": "Identity resolution and cross-document validation completed. Validation checks are ready for decision evaluation.",
+        "timestamp": "2026-12-30T19:19:45.034189Z"
+      },
+      {
+        "application_id": "d186703b-636e-4d01-9a85-95892f28c370",
+        "stage": "decision",
+        "status": "completed",
+        "detail": "Onboarding decision completed. Final status and payment control have been determined.",
+        "timestamp": "2026-12-30T19:19:45.430437Z"
+      },
+      {
+        "application_id": "d186703b-636e-4d01-9a85-95892f28c370",
+        "stage": "decision",
+        "status": "completed",
+        "detail": "Review: approve. ddxd",
+        "timestamp": "2026-12-30T19:23:27.237008Z"
+      }
+    ],
+    "decision": {
+      "vendor_id": "d186703b-636e-4d01-9a85-95892f28c370",
+      "company_name": "Sharma Traders",
+      "onboarding_status": "APPROVED",
+      "payment_control": "NORMAL",
+      "identity_status": "INCOMPLETE",
+      "decision_reasons": [
+        "Missing required documents: PAN.",
+        "PAN format: required information is unavailable.",
+        "PAN matches GSTIN: required information is unavailable.",
+        "PAN holder and GST legal name cannot be confirmed: similar but not identical, or a name is unavailable."
+      ],
+      "resolved_identity": {
+        "proprietor_name": null,
+        "legal_name": "Ramesh Sharma",
+        "trade_name": "Sharma Traders",
+        "pan_number": null,
+        "gstin": "29ABCPS1234K1ZI",
+        "bank_account_holder": "Sharma Traders",
+        "bank_account_number": "000111222333",
+        "ifsc_code": "TEST0001234"
+      },
+      "checks": [
+        {
+          "check": "Required documents present",
+          "result": "FAIL",
+          "details": "Missing required documents: PAN."
+        },
+        {
+          "check": "PAN format",
+          "result": "NOT_EVALUATED",
+          "details": "PAN format: required information is unavailable."
+        },
+        {
+          "check": "GSTIN format",
+          "result": "PASS",
+          "details": "GSTIN format is valid."
+        },
+        {
+          "check": "PAN matches GSTIN",
+          "result": "NOT_EVALUATED",
+          "details": "PAN matches GSTIN: required information is unavailable."
+        },
+        {
+          "check": "PAN holder matches GST legal name",
+          "result": "NOT_EVALUATED",
+          "details": "PAN holder and GST legal name cannot be confirmed: similar but not identical, or a name is unavailable."
+        },
+        {
+          "check": "Bank holder matches registered business identity",
+          "result": "PASS",
+          "details": "Bank account holder matches the GST legal or trade name."
+        },
+        {
+          "check": "IFSC format",
+          "result": "PASS",
+          "details": "IFSC format is valid."
+        },
+        {
+          "check": "Bank account number format",
+          "result": "PASS",
+          "details": "Account number has a valid basic numeric format."
+        }
+      ],
+      "review_status": "APPROVED_BY_REVIEWER"
+    },
+    "processing_status": "COMPLETED",
+    "review_history": [
+      {
+        "action": "approve",
+        "comments": "ddxd",
+        "reviewed_at": "2026-12-30T19:23:27.236957+00:00"
+      }
+    ]
+  },
+  "986bb9c1-0285-41fc-995b-22baa635e261": {
+    "submission": {
+      "application_id": "986bb9c1-0285-41fc-995b-22baa635e261",
+      "submission_type": "new_vendor",
+      "existing_vendor_id": null,
+      "vendor_name": "Sharma Traders",
+      "contact_email": "test@sharmatraders.com",
+      "submitted_at": "2026-12-30T19:20:54.291721Z"
+    },
+    "documents": [
+      {
+        "document_id": "245c0165-d2f1-446c-add3-08bfeadea7fb",
+        "application_id": "986bb9c1-0285-41fc-995b-22baa635e261",
+        "filename": "pan.pdf",
+        "sha256": "6742eb27446c19c9aaa63304cfa3b02a667bf14213cad3249b69a9aec2dc04b3",
+        "document_type": "pan",
+        "content_type": "application/pdf"
+      },
+      {
+        "document_id": "a862e150-5397-42ca-88d7-98fb181b3007",
+        "application_id": "986bb9c1-0285-41fc-995b-22baa635e261",
+        "filename": "gst.pdf",
+        "sha256": "d861ec7a50e6e8d5faae5fa26e5772b6dc1cd07b0751f5672be55ed720de70e7",
+        "document_type": "gst",
+        "content_type": "application/pdf"
+      },
+      {
+        "document_id": "9486c890-1eb2-4911-a618-38abfac37e2c",
+        "application_id": "986bb9c1-0285-41fc-995b-22baa635e261",
+        "filename": "bank.pdf",
+        "sha256": "daf177e3b6d06309b50bee54ea3597b4e34c914ec9afe7d08be614a6d38f83f3",
+        "document_type": "bank",
+        "content_type": "application/pdf"
+      }
+    ],
+    "events": [
+      {
+        "application_id": "986bb9c1-0285-41fc-995b-22baa635e261",
+        "stage": "received",
+        "status": "completed",
+        "detail": "3 file(s) received",
+        "timestamp": "2026-12-30T19:20:54.297916Z"
+      },
+      {
+        "application_id": "986bb9c1-0285-41fc-995b-22baa635e261",
+        "stage": "received",
+        "status": "completed",
+        "detail": "Application received by VendorIQ. Document processing is starting.",
+        "timestamp": "2026-12-30T19:20:55.615925Z"
+      },
+      {
+        "application_id": "986bb9c1-0285-41fc-995b-22baa635e261",
+        "stage": "documents_extracted",
+        "status": "completed",
+        "detail": "Document extraction completed. Extracted fields are ready for identity resolution.",
+        "timestamp": "2026-12-30T19:20:57.855024Z"
+      },
+      {
+        "application_id": "986bb9c1-0285-41fc-995b-22baa635e261",
+        "stage": "cross_validation",
+        "status": "completed",
+        "detail": "Identity resolution and cross-document validation completed. Validation checks are ready for decision evaluation.",
+        "timestamp": "2026-12-30T19:20:58.260914Z"
+      },
+      {
+        "application_id": "986bb9c1-0285-41fc-995b-22baa635e261",
+        "stage": "decision",
+        "status": "completed",
+        "detail": "Onboarding decision completed. Final status and payment control have been determined.",
+        "timestamp": "2026-12-30T19:20:58.699275Z"
+      }
+    ],
+    "decision": {
+      "vendor_id": "986bb9c1-0285-41fc-995b-22baa635e261",
+      "company_name": "Sharma Traders",
+      "onboarding_status": "APPROVED",
+      "payment_control": "NORMAL",
+      "identity_status": "CONSISTENT",
+      "decision_reasons": [
+        "All required documents are present and cross-document consistency checks passed."
+      ],
+      "resolved_identity": {
+        "proprietor_name": "Ramesh Sharma",
+        "legal_name": "Ramesh Sharma",
+        "trade_name": "Sharma Traders",
+        "pan_number": "ABCPS1234K",
+        "gstin": "29ABCPS1234K1ZI",
+        "bank_account_holder": "Sharma Traders",
+        "bank_account_number": "000111222333",
+        "ifsc_code": "TEST0001234"
+      },
+      "checks": [
+        {
+          "check": "Required documents present",
+          "result": "PASS",
+          "details": "All required documents are present."
+        },
+        {
+          "check": "PAN format",
+          "result": "PASS",
+          "details": "PAN format is valid."
+        },
+        {
+          "check": "GSTIN format",
+          "result": "PASS",
+          "details": "GSTIN format is valid."
+        },
+        {
+          "check": "PAN matches GSTIN",
+          "result": "PASS",
+          "details": "PAN embedded in GSTIN matches the submitted PAN."
+        },
+        {
+          "check": "PAN holder matches GST legal name",
+          "result": "PASS",
+          "details": "The PAN holder and GST legal name match."
+        },
+        {
+          "check": "Bank holder matches registered business identity",
+          "result": "PASS",
+          "details": "Bank account holder matches the GST legal or trade name."
+        },
+        {
+          "check": "IFSC format",
+          "result": "PASS",
+          "details": "IFSC format is valid."
+        },
+        {
+          "check": "Bank account number format",
+          "result": "PASS",
+          "details": "Account number has a valid basic numeric format."
+        }
+      ]
+    },
+    "processing_status": "COMPLETED"
+  },
+  "0c5ddde9-29b7-455d-9ed1-67140417c283": {
+    "submission": {
+      "application_id": "0c5ddde9-29b7-455d-9ed1-67140417c283",
+      "submission_type": "new_vendor",
+      "existing_vendor_id": null,
+      "vendor_name": "Sharma Traders",
+      "contact_email": "test@sharmatraders.com",
+      "submitted_at": "2026-12-30T19:22:35.412843Z"
+    },
+    "documents": [
+      {
+        "document_id": "88984be2-0aee-47fd-b1c9-71bb6f167f4d",
+        "application_id": "0c5ddde9-29b7-455d-9ed1-67140417c283",
+        "filename": "pan.pdf",
+        "sha256": "6742eb27446c19c9aaa63304cfa3b02a667bf14213cad3249b69a9aec2dc04b3",
+        "document_type": "pan",
+        "content_type": "application/pdf"
+      },
+      {
+        "document_id": "462a80ac-28d3-44e8-9787-5b2fa5a3b805",
+        "application_id": "0c5ddde9-29b7-455d-9ed1-67140417c283",
+        "filename": "gst.pdf",
+        "sha256": "d861ec7a50e6e8d5faae5fa26e5772b6dc1cd07b0751f5672be55ed720de70e7",
+        "document_type": "gst",
+        "content_type": "application/pdf"
+      },
+      {
+        "document_id": "914dd7bb-df77-494b-bd46-2f603432fe6a",
+        "application_id": "0c5ddde9-29b7-455d-9ed1-67140417c283",
+        "filename": "bank.pdf",
+        "sha256": "daf177e3b6d06309b50bee54ea3597b4e34c914ec9afe7d08be614a6d38f83f3",
+        "document_type": "bank",
+        "content_type": "application/pdf"
+      }
+    ],
+    "events": [
+      {
+        "application_id": "0c5ddde9-29b7-455d-9ed1-67140417c283",
+        "stage": "received",
+        "status": "completed",
+        "detail": "3 file(s) received",
+        "timestamp": "2026-12-30T19:22:35.420397Z"
+      },
+      {
+        "application_id": "0c5ddde9-29b7-455d-9ed1-67140417c283",
+        "stage": "received",
+        "status": "completed",
+        "detail": "Application received by VendorIQ. Document processing is starting.",
+        "timestamp": "2026-12-30T19:22:36.837807Z"
+      },
+      {
+        "application_id": "0c5ddde9-29b7-455d-9ed1-67140417c283",
+        "stage": "documents_extracted",
+        "status": "completed",
+        "detail": "Document extraction completed. Extracted fields are ready for identity resolution.",
+        "timestamp": "2026-12-30T19:22:39.042667Z"
+      },
+      {
+        "application_id": "0c5ddde9-29b7-455d-9ed1-67140417c283",
+        "stage": "cross_validation",
+        "status": "completed",
+        "detail": "Identity resolution and cross-document validation completed. Validation checks are ready for decision evaluation.",
+        "timestamp": "2026-12-30T19:22:39.448367Z"
+      },
+      {
+        "application_id": "0c5ddde9-29b7-455d-9ed1-67140417c283",
+        "stage": "decision",
+        "status": "completed",
+        "detail": "Onboarding decision completed. Final status and payment control have been determined.",
+        "timestamp": "2026-12-30T19:22:39.851043Z"
+      }
+    ],
+    "decision": {
+      "vendor_id": "0c5ddde9-29b7-455d-9ed1-67140417c283",
+      "company_name": "Sharma Traders",
+      "onboarding_status": "APPROVED",
+      "payment_control": "NORMAL",
+      "identity_status": "CONSISTENT",
+      "decision_reasons": [
+        "All required documents are present and cross-document consistency checks passed."
+      ],
+      "resolved_identity": {
+        "proprietor_name": "Ramesh Sharma",
+        "legal_name": "Ramesh Sharma",
+        "trade_name": "Sharma Traders",
+        "pan_number": "ABCPS1234K",
+        "gstin": "29ABCPS1234K1ZI",
+        "bank_account_holder": "Sharma Traders",
+        "bank_account_number": "000111222333",
+        "ifsc_code": "TEST0001234"
+      },
+      "checks": [
+        {
+          "check": "Required documents present",
+          "result": "PASS",
+          "details": "All required documents are present."
+        },
+        {
+          "check": "PAN format",
+          "result": "PASS",
+          "details": "PAN format is valid."
+        },
+        {
+          "check": "GSTIN format",
+          "result": "PASS",
+          "details": "GSTIN format is valid."
+        },
+        {
+          "check": "PAN matches GSTIN",
+          "result": "PASS",
+          "details": "PAN embedded in GSTIN matches the submitted PAN."
+        },
+        {
+          "check": "PAN holder matches GST legal name",
+          "result": "PASS",
+          "details": "The PAN holder and GST legal name match."
+        },
+        {
+          "check": "Bank holder matches registered business identity",
+          "result": "PASS",
+          "details": "Bank account holder matches the GST legal or trade name."
+        },
+        {
+          "check": "IFSC format",
+          "result": "PASS",
+          "details": "IFSC format is valid."
+        },
+        {
+          "check": "Bank account number format",
+          "result": "PASS",
+          "details": "Account number has a valid basic numeric format."
+        }
+      ]
+    },
+    "processing_status": "COMPLETED"
+  },
+  "d36cd3a9-915a-4852-a9c3-4372a4b44c5a": {
+    "submission": {
+      "application_id": "d36cd3a9-915a-4852-a9c3-4372a4b44c5a",
+      "submission_type": "new_vendor",
+      "existing_vendor_id": null,
+      "vendor_name": "Sharma Traders",
+      "contact_email": "test@sharmatraders.com",
+      "submitted_at": "2026-12-30T19:24:29.358434Z"
+    },
+    "documents": [
+      {
+        "document_id": "3f95a276-69c2-4a59-b1d5-42a36a6da904",
+        "application_id": "d36cd3a9-915a-4852-a9c3-4372a4b44c5a",
+        "filename": "pan.pdf",
+        "sha256": "6742eb27446c19c9aaa63304cfa3b02a667bf14213cad3249b69a9aec2dc04b3",
+        "document_type": "pan",
+        "content_type": "application/pdf"
+      },
+      {
+        "document_id": "2f169b4d-c6e7-4590-9548-24393d4738a1",
+        "application_id": "d36cd3a9-915a-4852-a9c3-4372a4b44c5a",
+        "filename": "gst.pdf",
+        "sha256": "d861ec7a50e6e8d5faae5fa26e5772b6dc1cd07b0751f5672be55ed720de70e7",
+        "document_type": "gst",
+        "content_type": "application/pdf"
+      },
+      {
+        "document_id": "695db769-d8c1-4506-b789-e593d5edb499",
+        "application_id": "d36cd3a9-915a-4852-a9c3-4372a4b44c5a",
+        "filename": "bank.pdf",
+        "sha256": "daf177e3b6d06309b50bee54ea3597b4e34c914ec9afe7d08be614a6d38f83f3",
+        "document_type": "bank",
+        "content_type": "application/pdf"
+      }
+    ],
+    "events": [
+      {
+        "application_id": "d36cd3a9-915a-4852-a9c3-4372a4b44c5a",
+        "stage": "received",
+        "status": "completed",
+        "detail": "3 file(s) received",
+        "timestamp": "2026-12-30T19:24:29.363809Z"
+      },
+      {
+        "application_id": "d36cd3a9-915a-4852-a9c3-4372a4b44c5a",
+        "stage": "received",
+        "status": "completed",
+        "detail": "Application received by VendorIQ. Document processing is starting.",
+        "timestamp": "2026-12-30T19:24:30.709518Z"
+      },
+      {
+        "application_id": "d36cd3a9-915a-4852-a9c3-4372a4b44c5a",
+        "stage": "documents_extracted",
+        "status": "completed",
+        "detail": "Document extraction completed. Extracted fields are ready for identity resolution.",
+        "timestamp": "2026-12-30T19:24:32.858987Z"
+      },
+      {
+        "application_id": "d36cd3a9-915a-4852-a9c3-4372a4b44c5a",
+        "stage": "cross_validation",
+        "status": "completed",
+        "detail": "Identity resolution and cross-document validation completed. Validation checks are ready for decision evaluation.",
+        "timestamp": "2026-12-30T19:24:33.271497Z"
+      },
+      {
+        "application_id": "d36cd3a9-915a-4852-a9c3-4372a4b44c5a",
+        "stage": "decision",
+        "status": "completed",
+        "detail": "Onboarding decision completed. Final status and payment control have been determined.",
+        "timestamp": "2026-12-30T19:24:33.675977Z"
+      }
+    ],
+    "decision": {
+      "vendor_id": "d36cd3a9-915a-4852-a9c3-4372a4b44c5a",
+      "company_name": "Sharma Traders",
+      "onboarding_status": "APPROVED",
+      "payment_control": "NORMAL",
+      "identity_status": "CONSISTENT",
+      "decision_reasons": [
+        "All required documents are present and cross-document consistency checks passed."
+      ],
+      "resolved_identity": {
+        "proprietor_name": "Ramesh Sharma",
+        "legal_name": "Ramesh Sharma",
+        "trade_name": "Sharma Traders",
+        "pan_number": "ABCPS1234K",
+        "gstin": "29ABCPS1234K1ZI",
+        "bank_account_holder": "Sharma Traders",
+        "bank_account_number": "000111222333",
+        "ifsc_code": "TEST0001234"
+      },
+      "checks": [
+        {
+          "check": "Required documents present",
+          "result": "PASS",
+          "details": "All required documents are present."
+        },
+        {
+          "check": "PAN format",
+          "result": "PASS",
+          "details": "PAN format is valid."
+        },
+        {
+          "check": "GSTIN format",
+          "result": "PASS",
+          "details": "GSTIN format is valid."
+        },
+        {
+          "check": "PAN matches GSTIN",
+          "result": "PASS",
+          "details": "PAN embedded in GSTIN matches the submitted PAN."
+        },
+        {
+          "check": "PAN holder matches GST legal name",
+          "result": "PASS",
+          "details": "The PAN holder and GST legal name match."
+        },
+        {
+          "check": "Bank holder matches registered business identity",
+          "result": "PASS",
+          "details": "Bank account holder matches the GST legal or trade name."
+        },
+        {
+          "check": "IFSC format",
+          "result": "PASS",
+          "details": "IFSC format is valid."
+        },
+        {
+          "check": "Bank account number format",
+          "result": "PASS",
+          "details": "Account number has a valid basic numeric format."
+        }
+      ]
+    },
+    "processing_status": "COMPLETED"
+  },
+  "adc53cae-8e49-4706-a5cc-2f0225cda3ab": {
+    "submission": {
+      "application_id": "adc53cae-8e49-4706-a5cc-2f0225cda3ab",
+      "submission_type": "new_vendor",
+      "existing_vendor_id": null,
+      "vendor_name": "Sharma Traders",
+      "contact_email": "test@sharmatraders.com",
+      "submitted_at": "2026-12-30T19:28:42.116415Z"
+    },
+    "documents": [
+      {
+        "document_id": "d315e569-7a55-4603-8ece-5987eb440dc3",
+        "application_id": "adc53cae-8e49-4706-a5cc-2f0225cda3ab",
+        "filename": "pan.pdf",
+        "sha256": "bfd8915708f97d38b3587a94548850c2388ef5dade599ecac1f911ffcbead203",
+        "document_type": "pan",
+        "content_type": "application/pdf"
+      },
+      {
+        "document_id": "135d5dcb-3f5b-4e3b-88c9-b71b3a5e9d9f",
+        "application_id": "adc53cae-8e49-4706-a5cc-2f0225cda3ab",
+        "filename": "gst.pdf",
+        "sha256": "0f46239cf25f7ba6f7fd40eeac4904f795a76b5053a7d0a249ac9057bb5e5687",
+        "document_type": "gst",
+        "content_type": "application/pdf"
+      },
+      {
+        "document_id": "8a0f4c85-1bb8-4a7d-af3f-20c6b335c74a",
+        "application_id": "adc53cae-8e49-4706-a5cc-2f0225cda3ab",
+        "filename": "bank_invalid_ifsc.pdf",
+        "sha256": "22938d05bd00df7bc87e87b6476a28b94eb38b5dc0bfd1088317259de749bbf8",
+        "document_type": "bank",
+        "content_type": "application/pdf"
+      }
+    ],
+    "events": [
+      {
+        "application_id": "adc53cae-8e49-4706-a5cc-2f0225cda3ab",
+        "stage": "received",
+        "status": "completed",
+        "detail": "3 file(s) received",
+        "timestamp": "2026-12-30T19:28:42.122389Z"
+      },
+      {
+        "application_id": "adc53cae-8e49-4706-a5cc-2f0225cda3ab",
+        "stage": "received",
+        "status": "completed",
+        "detail": "Application received by VendorIQ. Document processing is starting.",
+        "timestamp": "2026-12-30T19:28:43.593222Z"
+      },
+      {
+        "application_id": "adc53cae-8e49-4706-a5cc-2f0225cda3ab",
+        "stage": "documents_extracted",
+        "status": "completed",
+        "detail": "Document extraction completed. Extracted fields are ready for identity resolution.",
+        "timestamp": "2026-12-30T19:28:45.726487Z"
+      },
+      {
+        "application_id": "adc53cae-8e49-4706-a5cc-2f0225cda3ab",
+        "stage": "cross_validation",
+        "status": "completed",
+        "detail": "Identity resolution and cross-document validation completed. Validation checks are ready for decision evaluation.",
+        "timestamp": "2026-12-30T19:28:46.173779Z"
+      },
+      {
+        "application_id": "adc53cae-8e49-4706-a5cc-2f0225cda3ab",
+        "stage": "decision",
+        "status": "completed",
+        "detail": "Onboarding decision completed. Final status and payment control have been determined.",
+        "timestamp": "2026-12-30T19:28:46.588637Z"
+      }
+    ],
+    "decision": {
+      "vendor_id": "adc53cae-8e49-4706-a5cc-2f0225cda3ab",
+      "company_name": "Sharma Traders",
+      "onboarding_status": "PENDING",
+      "payment_control": "NORMAL",
+      "identity_status": "REVIEW_REQUIRED",
+      "decision_reasons": [
+        "IFSC format is invalid."
+      ],
+      "resolved_identity": {
+        "proprietor_name": "Ramesh Sharma",
+        "legal_name": "Ramesh Sharma",
+        "trade_name": "Sharma Traders",
+        "pan_number": "ABCPS1234K",
+        "gstin": "29ABCPS1234K1ZI",
+        "bank_account_holder": "Sharma Traders",
+        "bank_account_number": "000111222333",
+        "ifsc_code": "TES0001234"
+      },
+      "checks": [
+        {
+          "check": "Required documents present",
+          "result": "PASS",
+          "details": "All required documents are present."
+        },
+        {
+          "check": "PAN format",
+          "result": "PASS",
+          "details": "PAN format is valid."
+        },
+        {
+          "check": "GSTIN format",
+          "result": "PASS",
+          "details": "GSTIN format is valid."
+        },
+        {
+          "check": "PAN matches GSTIN",
+          "result": "PASS",
+          "details": "PAN embedded in GSTIN matches the submitted PAN."
+        },
+        {
+          "check": "PAN holder matches GST legal name",
+          "result": "PASS",
+          "details": "The PAN holder and GST legal name match."
+        },
+        {
+          "check": "Bank holder matches registered business identity",
+          "result": "PASS",
+          "details": "Bank account holder matches the GST legal or trade name."
+        },
+        {
+          "check": "IFSC format",
+          "result": "FAIL",
+          "details": "IFSC format is invalid."
+        },
+        {
+          "check": "Bank account number format",
+          "result": "PASS",
+          "details": "Account number has a valid basic numeric format."
+        }
+      ]
+    },
+    "processing_status": "COMPLETED"
+  },
+  "28a78874-22f3-48b4-b42d-82a356e860cf": {
+    "submission": {
+      "application_id": "28a78874-22f3-48b4-b42d-82a356e860cf",
+      "submission_type": "new_vendor",
+      "existing_vendor_id": null,
+      "vendor_name": "Sharma Traders",
+      "contact_email": "test@sharmatraders.com",
+      "submitted_at": "2026-12-30T19:30:22.859312Z"
+    },
+    "documents": [
+      {
+        "document_id": "ddcbb9ab-0fa3-4112-9f8a-bb855e19c045",
+        "application_id": "28a78874-22f3-48b4-b42d-82a356e860cf",
+        "filename": "pan.pdf",
+        "sha256": "6424773d09ba040ef1cf0e85ef68c8a4a6c0e5e309f63cb1272defaf75acf97a",
+        "document_type": "pan",
+        "content_type": "application/pdf"
+      },
+      {
+        "document_id": "b07c08b4-aa23-48e4-9c2d-7313df2da3b4",
+        "application_id": "28a78874-22f3-48b4-b42d-82a356e860cf",
+        "filename": "gst_pan_mismatch.pdf",
+        "sha256": "9cf193ecf3da685aeab99d1fcb13d92a7954d25e563cfec354490810d0af9e33",
+        "document_type": "gst",
+        "content_type": "application/pdf"
+      },
+      {
+        "document_id": "6942bc19-4b25-4f17-ab9d-fbb985bf6f61",
+        "application_id": "28a78874-22f3-48b4-b42d-82a356e860cf",
+        "filename": "bank.pdf",
+        "sha256": "b83429ecf4837e26c52af76a424e39e93ef875f58c1db0adf0224f7438e0c87f",
+        "document_type": "bank",
+        "content_type": "application/pdf"
+      }
+    ],
+    "events": [
+      {
+        "application_id": "28a78874-22f3-48b4-b42d-82a356e860cf",
+        "stage": "received",
+        "status": "completed",
+        "detail": "3 file(s) received",
+        "timestamp": "2026-12-30T19:30:22.863985Z"
+      },
+      {
+        "application_id": "28a78874-22f3-48b4-b42d-82a356e860cf",
+        "stage": "received",
+        "status": "completed",
+        "detail": "Application received by VendorIQ. Document processing is starting.",
+        "timestamp": "2026-12-30T19:30:24.190598Z"
+      },
+      {
+        "application_id": "28a78874-22f3-48b4-b42d-82a356e860cf",
+        "stage": "documents_extracted",
+        "status": "completed",
+        "detail": "Document extraction completed. Extracted fields are ready for identity resolution.",
+        "timestamp": "2026-12-30T19:30:26.380595Z"
+      },
+      {
+        "application_id": "28a78874-22f3-48b4-b42d-82a356e860cf",
+        "stage": "cross_validation",
+        "status": "completed",
+        "detail": "Identity resolution and cross-document validation completed. Validation checks are ready for decision evaluation.",
+        "timestamp": "2026-12-30T19:30:26.804294Z"
+      },
+      {
+        "application_id": "28a78874-22f3-48b4-b42d-82a356e860cf",
+        "stage": "decision",
+        "status": "completed",
+        "detail": "Onboarding decision completed. Final status and payment control have been determined.",
+        "timestamp": "2026-12-30T19:30:27.209741Z"
+      }
+    ],
+    "decision": {
+      "vendor_id": "28a78874-22f3-48b4-b42d-82a356e860cf",
+      "company_name": "Sharma Traders",
+      "onboarding_status": "PENDING",
+      "payment_control": "NORMAL",
+      "identity_status": "REVIEW_REQUIRED",
+      "decision_reasons": [
+        "PAN and GSTIN do not match."
+      ],
+      "resolved_identity": {
+        "proprietor_name": "Ramesh Sharma",
+        "legal_name": "Ramesh Sharma",
+        "trade_name": "Sharma Traders",
+        "pan_number": "ABCPS1234K",
+        "gstin": "29ABCDE1234F1ZW",
+        "bank_account_holder": "Sharma Traders",
+        "bank_account_number": "000111222333",
+        "ifsc_code": "TEST0001234"
+      },
+      "checks": [
+        {
+          "check": "Required documents present",
+          "result": "PASS",
+          "details": "All required documents are present."
+        },
+        {
+          "check": "PAN format",
+          "result": "PASS",
+          "details": "PAN format is valid."
+        },
+        {
+          "check": "GSTIN format",
+          "result": "PASS",
+          "details": "GSTIN format is valid."
+        },
+        {
+          "check": "PAN matches GSTIN",
+          "result": "FAIL",
+          "details": "PAN and GSTIN do not match."
+        },
+        {
+          "check": "PAN holder matches GST legal name",
+          "result": "PASS",
+          "details": "The PAN holder and GST legal name match."
+        },
+        {
+          "check": "Bank holder matches registered business identity",
+          "result": "PASS",
+          "details": "Bank account holder matches the GST legal or trade name."
+        },
+        {
+          "check": "IFSC format",
+          "result": "PASS",
+          "details": "IFSC format is valid."
+        },
+        {
+          "check": "Bank account number format",
+          "result": "PASS",
+          "details": "Account number has a valid basic numeric format."
+        }
+      ]
+    },
+    "processing_status": "COMPLETED"
+  }
+}
