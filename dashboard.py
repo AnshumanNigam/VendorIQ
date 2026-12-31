@@ -269,7 +269,8 @@ if submit_clicked:
 
 # Refresh application data automatically without reloading the entire page.
 # Requires Streamlit 1.37 or newer (st.fragment support).
-with st.fragment(run_every="5s"):
+@st.fragment(run_every="5s")
+def render_live_dashboard():
 
     try:
         applications = fetch_applications()
@@ -743,3 +744,7 @@ with st.fragment(run_every="5s"):
                             st.error(
                                 f"Unexpected payment release error: {e}"
                             )
+
+
+# Render the automatically refreshing dashboard section.
+render_live_dashboard()
