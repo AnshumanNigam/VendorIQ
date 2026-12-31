@@ -405,7 +405,7 @@ else:
                 if not decision:
                     st.info(
                         "The workflow has not returned a final decision yet. "
-                        "This application is still processing or the workflow failed."
+                        "This application is still processing or the workflow failed. Please reload the page once."
                     )
 
             with st.expander("Decision Reasons", expanded=False):
