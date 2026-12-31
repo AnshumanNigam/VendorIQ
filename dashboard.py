@@ -263,177 +263,287 @@ if submit_clicked:
 
 
 # --------------------------------------------------
-# FETCH APPLICATIONS
+# --------------------------------------------------
+# LIVE APPLICATION STATUS AND DASHBOARD
 # --------------------------------------------------
 
-try:
-    applications = fetch_applications()
+# Refresh application data automatically without reloading the entire page.
+# Requires Streamlit 1.37 or newer (st.fragment support).
+with st.fragment(run_every="5s"):
 
-except requests.RequestException as e:
-    st.error(f"Could not connect to FastAPI: {e}")
-    st.stop()
+    try:
+        applications = fetch_applications()
 
-except ValueError as e:
-    st.error(str(e))
-    st.stop()
+    except requests.RequestException as e:
+        st.error(f"Could not connect to FastAPI: {e}")
+        st.stop()
 
-
-# --------------------------------------------------
-# PREPARE APPLICATION TABLE
-# --------------------------------------------------
-
-rows = []
-
-for app in applications:
-    submission = get_submission(app)
-
-    rows.append({
-        "Application ID": submission.get("application_id", ""),
-        "Vendor Name": submission.get("vendor_name", "Unknown"),
-        "Email": submission.get("contact_email", ""),
-        "Status": get_status(app),
-        "Payment Control": get_payment_control(app),
-        "Submitted At": submission.get("submitted_at", "")
-    })
-
-df = pd.DataFrame(
-    rows,
-    columns=[
-        "Application ID",
-        "Vendor Name",
-        "Email",
-        "Status",
-        "Payment Control",
-        "Submitted At"
-    ]
-)
+    except ValueError as e:
+        st.error(str(e))
+        st.stop()
 
 
-# --------------------------------------------------
-# OVERVIEW
-# --------------------------------------------------
+    # --------------------------------------------------
+    # PREPARE APPLICATION TABLE
+    # --------------------------------------------------
 
-st.subheader("Overview")
+    rows = []
 
-total = len(df)
+    for app in applications:
+        submission = get_submission(app)
 
-approved = len(df[df["Status"] == "APPROVED"])
-pending = len(df[df["Status"] == "PENDING"])
-rejected = len(df[df["Status"] == "REJECTED"])
-processing = len(df[df["Status"] == "PROCESSING"])
+        rows.append({
+            "Application ID": submission.get("application_id", ""),
+            "Vendor Name": submission.get("vendor_name", "Unknown"),
+            "Email": submission.get("contact_email", ""),
+            "Status": get_status(app),
+            "Payment Control": get_payment_control(app),
+            "Submitted At": submission.get("submitted_at", "")
+        })
 
-col1, col2, col3, col4, col5 = st.columns(5)
-
-col1.metric("Total Applications", total)
-col2.metric("Approved", approved)
-col3.metric("Pending", pending)
-col4.metric("Rejected", rejected)
-col5.metric("Processing", processing)
-
-st.divider()
-
-
-# --------------------------------------------------
-# APPLICATION HISTORY
-# --------------------------------------------------
-
-st.subheader("Application History")
-
-if df.empty:
-    st.info("No applications submitted yet.")
-
-else:
-    st.dataframe(
-        df,
-        use_container_width=True,
-        hide_index=True
+    df = pd.DataFrame(
+        rows,
+        columns=[
+            "Application ID",
+            "Vendor Name",
+            "Email",
+            "Status",
+            "Payment Control",
+            "Submitted At"
+        ]
     )
+
+
+    # --------------------------------------------------
+    # OVERVIEW
+    # --------------------------------------------------
+
+    st.subheader("Overview")
+
+    total = len(df)
+
+    approved = len(df[df["Status"] == "APPROVED"])
+    pending = len(df[df["Status"] == "PENDING"])
+    rejected = len(df[df["Status"] == "REJECTED"])
+    processing = len(df[df["Status"] == "PROCESSING"])
+
+    col1, col2, col3, col4, col5 = st.columns(5)
+
+    col1.metric("Total Applications", total)
+    col2.metric("Approved", approved)
+    col3.metric("Pending", pending)
+    col4.metric("Rejected", rejected)
+    col5.metric("Processing", processing)
 
     st.divider()
 
+
     # --------------------------------------------------
-    # APPLICATION DETAILS
+    # APPLICATION HISTORY
     # --------------------------------------------------
 
-    st.subheader("Application Details")
+    st.subheader("Application History")
 
-    application_options = {
-        get_application_label(app): app
-        for app in applications
-        if get_application_id(app)
-    }
+    if df.empty:
+        st.info("No applications submitted yet.")
 
-    if application_options:
-
-        selected_label = st.selectbox(
-            "Select an application",
-            list(application_options.keys())
+    else:
+        st.dataframe(
+            df,
+            use_container_width=True,
+            hide_index=True
         )
 
-        selected = application_options[selected_label]
+        st.divider()
 
-        submission = get_submission(selected)
-        decision = get_decision(selected)
+        # --------------------------------------------------
+        # APPLICATION DETAILS
+        # --------------------------------------------------
 
-        selected_id = get_application_id(selected)
+        st.subheader("Application Details")
 
-        with st.expander(
-            f"Application: {get_vendor_name(selected)}",
-            expanded=True
-        ):
+        application_options = {
+            get_application_label(app): app
+            for app in applications
+            if get_application_id(app)
+        }
 
-            with st.expander("Vendor Information", expanded=False):
+        if application_options:
 
-                st.write(
-                    f"**Vendor:** {submission.get('vendor_name', 'N/A')}"
-                )
+            selected_label = st.selectbox(
+                "Select an application",
+                list(application_options.keys())
+            )
 
-                st.write(
-                    f"**Email:** {submission.get('contact_email', 'N/A')}"
-                )
+            selected = application_options[selected_label]
 
-                st.write(f"**Application ID:** {selected_id}")
+            submission = get_submission(selected)
+            decision = get_decision(selected)
 
-            with st.expander("Onboarding Decision", expanded=True):
+            selected_id = get_application_id(selected)
 
-                st.write(f"**Onboarding Status:** {get_status(selected)}")
+            with st.expander(
+                f"Application: {get_vendor_name(selected)}",
+                expanded=True
+            ):
 
-                st.write(
-                    f"**Payment Control:** {get_payment_control(selected)}"
-                )
+                with st.expander("Vendor Information", expanded=False):
 
-                if not decision:
-                    st.info(
-                        "The workflow has not returned a final decision yet. "
-                        "This application is still processing or the workflow failed. Please reload the page once."
+                    st.write(
+                        f"**Vendor:** {submission.get('vendor_name', 'N/A')}"
                     )
 
-            with st.expander("Decision Reasons", expanded=False):
+                    st.write(
+                        f"**Email:** {submission.get('contact_email', 'N/A')}"
+                    )
+
+                    st.write(f"**Application ID:** {selected_id}")
+
+                with st.expander("Onboarding Decision", expanded=True):
+
+                    st.write(f"**Onboarding Status:** {get_status(selected)}")
+
+                    st.write(
+                        f"**Payment Control:** {get_payment_control(selected)}"
+                    )
+
+                    if not decision:
+                        st.info(
+                            "Processing is still underway. This section checks for updates automatically every 5 seconds. "
+                            "The final decision will appear here when the workflow completes."
+                        )
+
+                with st.expander("Decision Reasons", expanded=False):
+
+                    reasons = safe_list(
+                        decision.get("decision_reasons")
+                    )
+
+                    if reasons:
+                        for reason in reasons:
+                            st.write(f"- {reason}")
+                    else:
+                        st.info("No decision reasons available yet.")
+
+                with st.expander("Resolved Identity", expanded=False):
+
+                    identity = safe_dict(
+                        decision.get("resolved_identity")
+                    )
+
+                    if identity:
+                        st.json(identity)
+                    else:
+                        st.info("No resolved identity available yet.")
+
+                with st.expander("Validation Checks", expanded=False):
+
+                    checks = safe_list(decision.get("checks"))
+
+                    if checks:
+                        st.dataframe(
+                            pd.DataFrame(checks),
+                            use_container_width=True,
+                            hide_index=True
+                        )
+                    else:
+                        st.info("No validation checks available yet.")
+
+                with st.expander("Review History", expanded=False):
+
+                    history = safe_list(
+                        selected.get("review_history")
+                    )
+
+                    if history:
+                        st.dataframe(
+                            pd.DataFrame(history),
+                            use_container_width=True,
+                            hide_index=True
+                        )
+                    else:
+                        st.info("No reviewer actions recorded.")
+
+
+    # --------------------------------------------------
+    # HUMAN REVIEW PANEL
+    # --------------------------------------------------
+
+    st.divider()
+    st.subheader("Human Review Panel")
+
+    pending_applications = [
+        app for app in applications
+        if get_status(app) == "PENDING"
+    ]
+
+    if not pending_applications:
+
+        st.success("No applications currently require human review.")
+
+    else:
+
+        st.info(
+            f"{len(pending_applications)} application(s) awaiting review."
+        )
+
+        pending_options = {
+            get_application_label(app): app
+            for app in pending_applications
+            if get_application_id(app)
+        }
+
+        if pending_options:
+
+            selected_vendor = st.selectbox(
+                "Select vendor for review",
+                list(pending_options.keys()),
+                key="review_vendor"
+            )
+
+            review_app = pending_options[selected_vendor]
+
+            review_id = get_application_id(review_app)
+            review_decision = get_decision(review_app)
+
+            st.write(f"**Vendor:** {get_vendor_name(review_app)}")
+
+            st.write(
+                f"**Current Status:** {get_status(review_app)}"
+            )
+
+            st.write(
+                f"**Payment Control:** {get_payment_control(review_app)}"
+            )
+
+            with st.expander("View validation evidence", expanded=False):
+
+                st.write("**Decision Reasons**")
 
                 reasons = safe_list(
-                    decision.get("decision_reasons")
+                    review_decision.get("decision_reasons")
                 )
 
                 if reasons:
                     for reason in reasons:
                         st.write(f"- {reason}")
                 else:
-                    st.info("No decision reasons available yet.")
+                    st.info("No decision reasons available.")
 
-            with st.expander("Resolved Identity", expanded=False):
+                st.write("**Resolved Identity**")
 
                 identity = safe_dict(
-                    decision.get("resolved_identity")
+                    review_decision.get("resolved_identity")
                 )
 
                 if identity:
                     st.json(identity)
                 else:
-                    st.info("No resolved identity available yet.")
+                    st.info("No resolved identity available.")
 
-            with st.expander("Validation Checks", expanded=False):
+                st.write("**Validation Checks**")
 
-                checks = safe_list(decision.get("checks"))
+                checks = safe_list(review_decision.get("checks"))
 
                 if checks:
                     st.dataframe(
@@ -442,299 +552,194 @@ else:
                         hide_index=True
                     )
                 else:
-                    st.info("No validation checks available yet.")
+                    st.info("No validation checks available.")
 
-            with st.expander("Review History", expanded=False):
+            st.markdown("### Reviewer Decision")
 
-                history = safe_list(
-                    selected.get("review_history")
+            with st.form("human_review_form"):
+
+                action = st.selectbox(
+                    "Choose an action",
+                    options=[
+                        "approve",
+                        "reject",
+                        "request_more_info"
+                    ],
+                    format_func=lambda x: {
+                        "approve": "Approve Vendor",
+                        "reject": "Reject Vendor",
+                        "request_more_info": "Request More Information"
+                    }[x]
                 )
 
-                if history:
-                    st.dataframe(
-                        pd.DataFrame(history),
-                        use_container_width=True,
-                        hide_index=True
-                    )
+                comments = st.text_area(
+                    "Reviewer Comments",
+                    placeholder="Explain your decision...",
+                    max_chars=1000
+                )
+
+                submitted = st.form_submit_button(
+                    "Submit Review",
+                    type="primary"
+                )
+
+            # Process submission outside the form.
+            if submitted:
+
+                if not comments.strip():
+
+                    st.error("Reviewer comments are required.")
+
                 else:
-                    st.info("No reviewer actions recorded.")
+
+                    with st.spinner("Submitting reviewer decision..."):
+
+                        try:
+                            result = submit_review(
+                                review_id,
+                                action,
+                                comments.strip()
+                            )
+
+                            st.session_state["review_message"] = (
+                                f"Review submitted successfully for "
+                                f"{get_vendor_name(review_app)}. "
+                                f"Action: {action.replace('_', ' ').title()}."
+                            )
+
+                            st.rerun()
+
+                        except (
+                            requests.RequestException,
+                            RuntimeError
+                        ) as e:
+
+                            st.error(
+                                f"Review submission failed: {e}"
+                            )
+
+                        except Exception as e:
+
+                            st.error(
+                                f"Unexpected review error: {e}"
+                            )
 
 
-# --------------------------------------------------
-# HUMAN REVIEW PANEL
-# --------------------------------------------------
+    # --------------------------------------------------
+    # PAYMENT HOLD RELEASE
+    # --------------------------------------------------
 
-st.divider()
-st.subheader("Human Review Panel")
+    st.divider()
+    st.header("Payment Holds")
 
-pending_applications = [
-    app for app in applications
-    if get_status(app) == "PENDING"
-]
-
-if not pending_applications:
-
-    st.success("No applications currently require human review.")
-
-else:
-
-    st.info(
-        f"{len(pending_applications)} application(s) awaiting review."
-    )
-
-    pending_options = {
-        get_application_label(app): app
-        for app in pending_applications
+    held_applications = {
+        get_application_id(app): app
+        for app in applications
         if get_application_id(app)
+        and get_payment_control(app) == "PAYMENT_HOLD"
+        and get_status(app) != "REJECTED"
     }
 
-    if pending_options:
+    if not held_applications:
 
-        selected_vendor = st.selectbox(
-            "Select vendor for review",
-            list(pending_options.keys()),
-            key="review_vendor"
-        )
-
-        review_app = pending_options[selected_vendor]
-
-        review_id = get_application_id(review_app)
-        review_decision = get_decision(review_app)
-
-        st.write(f"**Vendor:** {get_vendor_name(review_app)}")
-
-        st.write(
-            f"**Current Status:** {get_status(review_app)}"
-        )
-
-        st.write(
-            f"**Payment Control:** {get_payment_control(review_app)}"
-        )
-
-        with st.expander("View validation evidence", expanded=False):
-
-            st.write("**Decision Reasons**")
-
-            reasons = safe_list(
-                review_decision.get("decision_reasons")
-            )
-
-            if reasons:
-                for reason in reasons:
-                    st.write(f"- {reason}")
-            else:
-                st.info("No decision reasons available.")
-
-            st.write("**Resolved Identity**")
-
-            identity = safe_dict(
-                review_decision.get("resolved_identity")
-            )
-
-            if identity:
-                st.json(identity)
-            else:
-                st.info("No resolved identity available.")
-
-            st.write("**Validation Checks**")
-
-            checks = safe_list(review_decision.get("checks"))
-
-            if checks:
-                st.dataframe(
-                    pd.DataFrame(checks),
-                    use_container_width=True,
-                    hide_index=True
-                )
-            else:
-                st.info("No validation checks available.")
-
-        st.markdown("### Reviewer Decision")
-
-        with st.form("human_review_form"):
-
-            action = st.selectbox(
-                "Choose an action",
-                options=[
-                    "approve",
-                    "reject",
-                    "request_more_info"
-                ],
-                format_func=lambda x: {
-                    "approve": "Approve Vendor",
-                    "reject": "Reject Vendor",
-                    "request_more_info": "Request More Information"
-                }[x]
-            )
-
-            comments = st.text_area(
-                "Reviewer Comments",
-                placeholder="Explain your decision...",
-                max_chars=1000
-            )
-
-            submitted = st.form_submit_button(
-                "Submit Review",
-                type="primary"
-            )
-
-        # Process submission outside the form.
-        if submitted:
-
-            if not comments.strip():
-
-                st.error("Reviewer comments are required.")
-
-            else:
-
-                with st.spinner("Submitting reviewer decision..."):
-
-                    try:
-                        result = submit_review(
-                            review_id,
-                            action,
-                            comments.strip()
-                        )
-
-                        st.session_state["review_message"] = (
-                            f"Review submitted successfully for "
-                            f"{get_vendor_name(review_app)}. "
-                            f"Action: {action.replace('_', ' ').title()}."
-                        )
-
-                        st.rerun()
-
-                    except (
-                        requests.RequestException,
-                        RuntimeError
-                    ) as e:
-
-                        st.error(
-                            f"Review submission failed: {e}"
-                        )
-
-                    except Exception as e:
-
-                        st.error(
-                            f"Unexpected review error: {e}"
-                        )
-
-
-# --------------------------------------------------
-# PAYMENT HOLD RELEASE
-# --------------------------------------------------
-
-st.divider()
-st.header("Payment Holds")
-
-held_applications = {
-    get_application_id(app): app
-    for app in applications
-    if get_application_id(app)
-    and get_payment_control(app) == "PAYMENT_HOLD"
-    and get_status(app) != "REJECTED"
-}
-
-if not held_applications:
-
-    st.info("No active payment holds.")
-
-else:
-
-    app_id = st.selectbox(
-        "Application on hold",
-        list(held_applications.keys()),
-        format_func=lambda i: (
-            f"{get_vendor_name(held_applications[i])} ({i[:8]})"
-        ),
-        key="hold_app"
-    )
-
-    held_app = held_applications[app_id]
-
-    if get_status(held_app) != "APPROVED":
-
-        st.warning(
-            "Approve this application before releasing its payment hold."
-        )
+        st.info("No active payment holds.")
 
     else:
 
-        st.error("Approved, but payments are still on hold.")
+        app_id = st.selectbox(
+            "Application on hold",
+            list(held_applications.keys()),
+            format_func=lambda i: (
+                f"{get_vendor_name(held_applications[i])} ({i[:8]})"
+            ),
+            key="hold_app"
+        )
 
-        with st.form(f"release_{app_id}"):
+        held_app = held_applications[app_id]
 
-            released_by = st.text_input("Your name")
+        if get_status(held_app) != "APPROVED":
 
-            method = st.selectbox(
-                "Verification method",
-                [
-                    "callback_known_contact",
-                    "penny_drop_simulated",
-                    "bank_confirmation_letter"
-                ]
+            st.warning(
+                "Approve this application before releasing its payment hold."
             )
 
-            reference = st.text_input("Evidence reference")
+        else:
 
-            reason = st.text_area(
-                "Reason (at least 10 characters)"
-            )
+            st.error("Approved, but payments are still on hold.")
 
-            st.caption(
-                "Recorded as reviewer-attested, not system-verified."
-            )
+            with st.form(f"release_{app_id}"):
 
-            submitted = st.form_submit_button(
-                "Release payment hold"
-            )
+                released_by = st.text_input("Your name")
 
-        if submitted:
-
-            if (
-                not released_by.strip()
-                or not reference.strip()
-                or len(reason.strip()) < 10
-            ):
-
-                st.error(
-                    "Fill in every field. The reason must contain "
-                    "at least 10 characters."
+                method = st.selectbox(
+                    "Verification method",
+                    [
+                        "callback_known_contact",
+                        "penny_drop_simulated",
+                        "bank_confirmation_letter"
+                    ]
                 )
 
-            else:
+                reference = st.text_input("Evidence reference")
 
-                with st.spinner("Releasing payment hold..."):
+                reason = st.text_area(
+                    "Reason (at least 10 characters)"
+                )
 
-                    try:
+                st.caption(
+                    "Recorded as reviewer-attested, not system-verified."
+                )
 
-                        release_payment_hold(
-                            app_id,
-                            {
-                                "released_by": released_by.strip(),
-                                "reason": reason.strip(),
-                                "verification_method": method,
-                                "evidence_reference": reference.strip()
-                            }
-                        )
+                submitted = st.form_submit_button(
+                    "Release payment hold"
+                )
 
-                        st.session_state["release_message"] = (
-                            "Payment hold released successfully."
-                        )
+            if submitted:
 
-                        st.rerun()
+                if (
+                    not released_by.strip()
+                    or not reference.strip()
+                    or len(reason.strip()) < 10
+                ):
 
-                    except (
-                        requests.RequestException,
-                        RuntimeError
-                    ) as e:
+                    st.error(
+                        "Fill in every field. The reason must contain "
+                        "at least 10 characters."
+                    )
 
-                        st.error(
-                            f"Payment hold release failed: {e}"
-                        )
+                else:
 
-                    except Exception as e:
+                    with st.spinner("Releasing payment hold..."):
 
-                        st.error(
-                            f"Unexpected payment release error: {e}"
-                        )
+                        try:
+
+                            release_payment_hold(
+                                app_id,
+                                {
+                                    "released_by": released_by.strip(),
+                                    "reason": reason.strip(),
+                                    "verification_method": method,
+                                    "evidence_reference": reference.strip()
+                                }
+                            )
+
+                            st.session_state["release_message"] = (
+                                "Payment hold released successfully."
+                            )
+
+                            st.rerun()
+
+                        except (
+                            requests.RequestException,
+                            RuntimeError
+                        ) as e:
+
+                            st.error(
+                                f"Payment hold release failed: {e}"
+                            )
+
+                        except Exception as e:
+
+                            st.error(
+                                f"Unexpected payment release error: {e}"
+                            )
